@@ -7,8 +7,6 @@
 
 namespace um_ext\um_polylang\frontend;
 
-use PLL_Switcher;
-
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -18,20 +16,14 @@ defined( 'ABSPATH' ) || exit;
  *
  * @package um_ext\um_polylang\frontend
  */
-class Shortcodes extends PLL_Switcher {
+class Shortcodes {
+
 	const DEFAULTS = array(
-		'dropdown'               => 0, // Display as list and not as dropdown.
-		'show_flags'             => 1, // Don't show flags.
-		'show_names'             => 1, // Show language names.
-		'display_names_as'       => 'name', // Display the language name.
-		'item_display'           => 'inline',   // CSS "display" property for list items.
-		'item_spacing'           => 'preserve', // Preserve whitespace between list items.
-		'force_home'             => 0, // Tries to find a translation.
-		'hide_current'           => 0, // Don't hide the current language.
-		'hide_if_no_translation' => 0, // Don't hide the link if there is no translation.
-		'admin_render'           => 0, // Make the switcher in a frontend context.
-		'echo'                   => 0, // Echoes the list.
-		'raw'                    => 0, // Build the language switcher.
+		'layout'                 => 'horizontal',
+		'show_flags'             => 1,
+		'show_labels'            => 'names',
+		'hide_current'           => 0,
+		'hide_if_no_translation' => 0,
 	);
 
 	/**
@@ -46,42 +38,48 @@ class Shortcodes extends PLL_Switcher {
 	 *
 	 * Shortcode: [um_pll_switcher]
 	 *
-	 * @param array $atts {
-	 *   Optional array of arguments.
+	 * @since 1.3.4 The legacy `PLL_Switcher` class has been replaced with the `pll_the_languages` function.
 	 *
-	 *   @type int    $dropdown               The list is displayed as dropdown if set, defaults to 0.
-	 *   @type int    $show_flags             Displays flags if set to 1, defaults to 1.
-	 *   @type int    $show_names             Shows language names if set to 1, defaults to 1.
-	 *   @type string $display_names_as       Whether to display the language name or its slug, valid options are 'slug' and 'name', defaults to 'name'.
-	 *   @type string $item_display           Optional CSS "display" property for list items. Valid options are 'list-item' and 'inline', defaults to 'inline'.
-	 *   @type string $item_spacing           Whether to preserve or discard whitespace between list items, valid options are 'preserve' and 'discard', defaults to 'preserve'.
-	 *   @type int    $hide_current           Hides the current language if set to 1, defaults to 0.
-	 *   @type int    $hide_if_no_translation Hides the link if there is no translation if set to 1, defaults to 0.
+	 * @link https://polylang.pro/documentation/support/developers/function-reference/#pll_the_languages
+	 *
+	 * @param array $atts {
+	 *     Optional switcher settings.
+	 *
+	 *     @type string $layout                 Layout of the switcher. Possible values are `horizontal`, `vertical`,
+	 *                                           `dropdown` and `select`. Default is `vertical`.
+	 *     @type bool   $show_flags             Display the flags or not. Default is `false`.
+	 *     @type string $show_labels            Display the labels. Possible values are an empty string (no labels),
+	 *                                           `names` (language names), `codes` (languages codes). Default is `names`.
+	 *     @type bool   $hide_current           Hide the current language. Default is `false`.
+	 *     @type bool   $hide_if_no_translation Hide languages that don't have translations. Default is `false`.
 	 * }
-	 * @return string|array either the html markup of the switcher or the raw elements to build a custom language switcher
+	 * @return string The html markup of the language switcher.
 	 */
-	public function um_pll_switcher( $atts ) {
+	public function um_pll_switcher( $atts, $output = '' ) {
 		$args = shortcode_atts( self::DEFAULTS, $atts );
 
-		$output = $this->the_languages( PLL()->links, $args );
-		if ( empty( $args['dropdown'] ) ) {
-			if ( ! empty( $args['item_display'] ) ) {
-				$search = '<li';
-				$style  = ' style="display: ' . $args['item_display'] . ';" ';
-				$output = str_replace( $search, $search . $style, $output );
+		$args['echo'] = false;
+		$args['raw']  = false;
+
+		// fix for compatibility with old attributes.
+		if ( empty( $atts['layout'] ) ) {
+			if ( ! empty( $atts['dropdown'] ) ) {
+				$args['layout'] = 'dropdown';
+			} elseif ( ! empty( $atts['item_display'] ) ) {
+				$args['layout'] = 'inline' === $atts['item_display'] ? 'horizontal' : 'vertical';
 			}
-			$output = '<ul class="um-pll-switcher">' . $output . '</ul>';
-		} else {
-			if ( ! empty( $args['show_flags'] ) ) {
-				$lang     = UM()->Polylang()->get_current();
-				$language = PLL()->model->get_language( $lang );
-				if ( is_object( $language ) ) {
-					$output = $language->flag . ' ' . $output;
-				}
+		}
+		if ( empty( $atts['show_labels'] ) ) {
+			if ( isset( $atts['show_names'] ) && empty( $atts['show_names'] ) ) {
+				$args['show_labels'] = '';
+			} elseif ( ! empty( $atts['display_names_as'] ) ) {
+				$args['show_labels'] = 'slug' === $atts['display_names_as'] ? 'codes' : 'names';
 			}
-			$output = '<div class="um-pll-switcher">' . $output . '</div>';
 		}
 
+		if ( function_exists( 'pll_the_languages' ) ) {
+			$output = pll_the_languages( $args );
+		}
 		return $output;
 	}
 }
