@@ -9,9 +9,13 @@ License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
 Requires at least: 7.0
 Tested up to: 7.1
+Requires PHP: 7.4
+Stable tag: 1.3.4
+
 Requires UM core at least: 2.6.8
-Tested UM core up to: 2.13.0
-Stable tag: 1.3.3
+Tested with UM core up to: 2.14.3
+Requires Polylang at least: 3.9.0
+Tested with Polylang up to: 3.9.2
 
 == Description ==
 
@@ -45,6 +49,13 @@ You can install this plugin from the ZIP file as any other plugin. Follow this i
 Download ZIP file from Google Drive. You can find download links here: https://github.com/umdevelopera/um-polylang
 
 == Changelog ==
+
+= 1.3.4: December 5, 2026 =
+
+* Bugfixes:
+
+  - Fixed the PHP Fatal error: Uncaught Error: Class "PLL_Switcher" not found.
+    The legacy `PLL_Switcher` class has been replaced with the `pll_the_languages` function.
 
 = 1.3.3: September 9, 2026 =
 

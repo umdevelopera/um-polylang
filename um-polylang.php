@@ -5,14 +5,16 @@
  * Description: Integrates Ultimate Member with Polylang.
  * Author:      umdevelopera
  * Author URI:  https://github.com/umdevelopera
+ * License:     GPLv3
+ * License URI: http://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain: um-polylang
  * Domain Path: /languages
  *
  * Requires Plugins: ultimate-member
  * Requires at least: 7.0
  * Requires PHP: 7.4
- * UM version: 2.13.0
- * Version: 1.3.3
+ * UM version: 2.14.0
+ * Version: 1.3.4
  *
  * @package um_ext\um_polylang
  */

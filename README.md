@@ -28,7 +28,7 @@ Once the plugin is cloned, enter your site admin dashboard and go to _wp-admin >
 
 ### How to install from ZIP archive
 
-You can install the plugin from this [ZIP file](https://drive.google.com/file/d/1GZpNSRT1-mT3tcvJE4gcKXzJEGGS9_8q/view?usp=sharing) as any other plugin. Follow [this instruction](https://wordpress.org/support/article/managing-plugins/#upload-via-wordpress-admin).
+You can install the plugin from this [ZIP file](https://drive.google.com/file/d/1QI5lsadqw3Dc2i3oJKDuPfNI7f2ZfKci/view?usp=sharing) as any other plugin. Follow [this instruction](https://wordpress.org/support/article/managing-plugins/#upload-via-wordpress-admin).
 
 ## How to use
 
@@ -102,14 +102,11 @@ Add language switcher to the header menu if your theme supports classic menus, s
 Add the **[um_pll_switcher]** shortcode to the header template if your theme does not support classic menus.
 
 Shortcode attributes:
-- int    `dropdown`               Displays languages into a dropdown if set to 1. Defaults to 0.
-- int    `show_flags`             Displays flags if set to 1. Defaults to 1.
-- int    `show_names`             Shows language names if set to 1. Defaults to 1.
-- string `display_names_as`       Whether to display the language name or its slug. Accepts 'slug' and 'name'. Defaults to 'name'.
-- string `item_display`           Whether to display languages as a list or inline. Accepts 'list-item' and 'inline'. Defaults to 'inline'.
-- string `item_spacing`           Whether to preserve or discard whitespace between list items. Accepts 'preserve' and 'discard'. Defaults to 'preserve'.
-- int    `hide_current`           Hides the current language if set to 1. Defaults to 0.
-- int    `hide_if_no_translation` Hides the link if there is no translation if set to 1. Defaults to 0.
+- string `layout`                 Layout of the switcher. Possible values are 'horizontal', 'vertical', 'dropdown' and 'select'. Default is 'horizontal'.
+- int    `show_flags`             Display the flags if set to 1. Default is 1.
+- int    `show_labels`            Display the labels. Possible values are an empty string (no labels), 'names' (language names), 'codes' (languages codes). Default is 'names'.
+- int    `hide_current`           Hide the current language if set to 1. Default is 0.
+- int    `hide_if_no_translation` Hide languages that don't have translations if set to 1. Default is 0.
 
 **Screenshots**
 

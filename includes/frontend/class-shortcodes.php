@@ -77,8 +77,13 @@ class Shortcodes {
 			}
 		}
 
+		if ( function_exists( 'pll_enqueue_style' ) ) {
+			pll_enqueue_style( 'language-switcher' );
+			pll_enqueue_script( 'language-switcher', array(), array( 'in_footer' => true ) );
+		}
+
 		if ( function_exists( 'pll_the_languages' ) ) {
-			$output = pll_the_languages( $args );
+			$output = '<div class="um-pll-switcher">' . pll_the_languages( $args ) . '</div>';
 		}
 		return $output;
 	}
