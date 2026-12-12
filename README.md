@@ -22,7 +22,7 @@ __Note:__ This plugin requires the [Ultimate Member](https://wordpress.org/plugi
 
 Open git bash, navigate to the **plugins** folder and execute this command:
 
-`git clone --branch=main git@github.com:umdevelopera/um-polylang.git um-polylang`
+`git clone --branch=main https://github.com/umdevelopera/um-polylang.git um-polylang`
 
 Once the plugin is cloned, enter your site admin dashboard and go to _wp-admin > Plugins > Installed Plugins_. Find the **Ultimate Member - Polylang** plugin and click the **Activate** link.
 
